@@ -1,41 +1,41 @@
 # Data Loading, Cleaning and First Exploration - Report
 
-Bu hesabat pərakəndə satış məlumat dəstinin (retail sales dataset) yüklənməsi, ilkin təhlili, təmizlənməsi və əldə edilən ilkin biznes analizi nəticələrini təqdim edir.
+This report presents the loading, initial analysis, cleaning, and preliminary business insights derived from the retail sales dataset.
 
-## 1. Data Cleaning Steps (Məlumatın Təmizlənməsi Addımları)
+## 1. Data Cleaning Steps
 
-*   **Datanın Yüklənməsi:** `sales_data_sample.csv` faylı `ISO-8859-1` (`latin1`) kodlaşdırması ilə `pandas` kitabxanasına uğurla yüklənmişdir [2]. İlkin olaraq datada **2823 sətir və 25 sütun** mövcuddur.
-*   **Təkrarlanan Sətirlər (Duplicates):** `df.duplicated().sum()` funksiyası ilə yoxlama aparılmış və datada hər hansı təkrarlanan dublikat sətir **tapılmamışdır** (0 təkrarlanan sətir) [2].
-*   **Tarix Formatının Düzəldilməsi:** İlkin olaraq `object` (mətn) formatında olan `ORDERDATE` sütunu `pd.to_datetime()` funksiyası vasitəsilə `datetime64[ns]` formatına çevrilmişdir [2]. Bu addım gələcəkdə zaman seriyası analizlərini aparmağa imkan yaradır.
-*   **Boş Dəyərlərin İdarə Edilməsi (Missing Values):**
-    *   `ADDRESSLINE2` sütununda **%71** (2521 sətir) boşluq müəyyən edilmiş və "Unknown" ilə əvəzlənmişdir [2].
-    *   `STATE` sütununda **%29** (1486 sətir) boşluq müəyyən edilmiş və "Unknown" ilə əvəzlənmişdir [2].
-    *   `POSTALCODE` sütununda **%15** (76 sətir) boşluq müəyyən edilmiş və "Unknown" ilə əvəzlənmişdir [2].
-    *   `TERRITORY` sütununda olan boşluqlar da regional analizlərdə xəta yaratmaması üçün "Unknown" olaraq qeyd edilmişdir.
+*   **Data Loading:** The `sales_data_sample.csv` file was loaded into the `pandas` library using `ISO-8859-1` (`latin1`) encoding. The dataset initially contains **2823 rows and 25 columns**.
+*   **Duplicate Rows:** A check was conducted using the `df.duplicated().sum()` function, and **no duplicate rows** were found in the dataset (0 duplicate rows).
+*   **Date Format Conversion:** The `ORDERDATE` column, which was initially in `object` (text) format, was converted to `datetime64[ns]` format using the `pd.to_datetime()` function. This step enables future time series analysis.
+*   **Handling Missing Values:**
+    *   A missing rate of **71%** (2521 rows) was identified in the `ADDRESSLINE2` column and replaced with "Unknown" .
+    *   A missing rate of **29%** (1486 rows) was identified in the `STATE` column and replaced with "Unknown".
+    *   A missing rate of **15%** (76 rows) was identified in the `POSTALCODE` column and replaced with "Unknown".
+    *   Missing values in the `TERRITORY` column were also set to "Unknown" to prevent errors during regional analysis.
 
-## 2. Summary Statistics (Xülasə Statistika)
+## 2. Summary Statistics
 
-*   **SALES (Satış məbləği):**
-    *   Minimum satış: **$482**
-    *   Maksimum satış: **$14,082**
-    *   Ortalama (Mean) satış məbləği: **$3,553**
-    *   Median satış məbləği: **$3,184** (Medianın ortalamadan az olması sağa doğru asimmetrik/müsbət meylli bir paylanmanın (right-skewed distribution) olduğunu göstərir).
-*   **Sifariş Statusları (STATUS):** Sifarişlərin böyük əksəriyyəti, yəni **%92.6-sı** (2617 sifariş) "Shipped" (Göndərildi) statusundadır. Digər statuslar arasında "Cancelled" (Ləğv edildi), "Resolved" (Həll olundu) və "On Hold" (Gözləmədə) kimi kateqoriyalar yer alır.
-*   **Məhsul Qrupları (PRODUCTLINE):** Ən çox sifariş edilən məhsul kateqoriyası **Classic Cars** (Klassik Maşınlar), ikinci yerdə isə **Vintage Cars** kateqoriyası gəlir.
+*   **SALES (Sales Amount):**
+    *   Minimum sales: **$482**
+    *   Maximum sales: **$14,082**
+    *   Mean sales amount: **$3,553**
+    *   Median sales amount: **$3,184** (The median being lower than the mean indicates a right-skewed / positively skewed distribution).
+*   **Order Statuses (STATUS):** The vast majority of orders, representing **92.6%** (2617 orders), are in "Shipped" status. Other statuses include "Cancelled", "Resolved", and "On Hold".
+*   **Product Lines (PRODUCTLINE):** The most ordered product category is **Classic Cars**, followed by the **Vintage Cars** category in second place.
 
-## 3. Business Insights (Biznes Nəticələri)
+## 3. Business Insights
 
-1.  **Satış Paylanmasının Strukturu:** 
-    Sifarişlərin böyük hissəsi $1,000 ilə $5,000 aralığında cəmləşmişdir. Çox yüksək məbləğli sifarişlər (məsələn, $10,000+) olduqca nadirdir. Biznes bu məlumat əsasında orta qiymət seqmentində olan məhsullara olan marketinq fəaliyyətlərini daha da gücləndirə bilər.
-2.  **Sifarişlərin İllər üzrə Dinamikası:** 
-    Ən çox sifariş **2004-cü ildə** (1351 sifariş) qeydə alınmışdır. 2003-cü ildə bu göstərici 1000 sifariş ətrafında olmuşdur. 2005-ci ildə isə sifariş sayında kəskin azalma müşahidə olunur ki, bu da datanın həmin il üçün tam yox, yalnız ilin müəyyən bir dövrünə (məsələn, ilk rübünə) aid olmasından qaynaqlana bilər.
-3.  **Yüksək Əməliyyat Effektivliyi:** 
-    Sifarişlərin təxminən **%92.6-nın** uğurla göndərilməsi ("Shipped") şirkətin logistika və tədarük zənciri proseslərinin stabil və yüksək effektivliklə işlədiyinin göstəricisidir. Ləğv olunma və ya gözləmədə qalan sifariş faizləri minimaldır.
-4.  **Əsas Coğrafi Bazar (Bonus Insight):** 
-    Sifarişlərin böyük payı Amerika Birləşmiş Ştatları (USA) bazarına məxsusdur. Satışların diversifikasiyası (şaxələndirilməsi) üçün digər Avropa və Asiya bazarlarına yönəlik lokal kampaniyaların təşkil edilməsi məqsədəuyğun ola bilər.
+1.  **Structure of Sales Distribution:** 
+    Most of the orders are clustered between $1,000 and $5,000. Very high-value orders (e.g., $10,000+) are relatively rare. Based on this data, the business could strengthen marketing activities for products in the mid-price segment.
+2.  **Dynamics of Orders by Year:** 
+    The highest number of orders was recorded in **2004** (1351 orders). In 2003, this figure was around 1000 orders. A sharp decline in the number of orders is observed in 2005, which is likely due to the dataset not representing the full year, but only a specific period (e.g., the first quarter).
+3.  **High Operational Efficiency:** 
+    The successful shipment of approximately **92.6%** of orders ("Shipped") suggests that the company's logistics and supply chain processes operate with stability and efficiency. The percentage of canceled or on-hold orders remains minimal.
+4.  **Primary Geographical Market (Bonus Insight):** 
+    A significant portion of the orders belongs to the United States (USA) market. To diversify sales, organizing localized campaigns targeting other European and Asian markets may be beneficial.
 
-## 4. Visualizations (Vizuallaşdırmalar)
-Aparılan analizlər əsasında yaradılan qrafiklər aşağıdakılardır [2]:
-*   `sales_histogram.png` - Satış məbləğlərinin paylanmasını göstərən histoqram (ortalama və median xətləri ilə).
-*   `orders_by_year.png` - İllər üzrə sifarişlərin ümumi sayını əks etdirən bar qrafik.
-*   `top_countries.png` - Ən çox sifariş verən top 5 ölkənin müqayisəli qrafiki.
+## 4. Visualizations
+The following plots were generated based on the conducted analysis:
+*   `sales_histogram.png` - Histogram showing the distribution of sales amounts (with mean and median lines).
+*   `orders_by_year.png` - Bar chart representing the total number of orders by year.
+*   `top_countries.png` - Comparison chart of the top 5 countries by number of orders.
